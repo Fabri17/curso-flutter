@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_course/pilares_page.dart';
+import 'package:flutter_course/config/routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,12 +10,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    Color primaryColor = Colors.deepPurple;
+
+    return MaterialApp.router(
       title: 'Curso Flutter',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
+        primaryColor: primaryColor,
+        textTheme: TextTheme(
+          titleMedium: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: primaryColor,
+          ),
+        ),
       ),
-      home: const PilaresPage(),
+      routerConfig: router,
     );
   }
 }
