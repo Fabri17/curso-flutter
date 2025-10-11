@@ -33,6 +33,11 @@ class HomePage extends StatelessWidget {
                     onPressed: () => context.push("/gatitos"),
                     child: const Text("Gatitos"),
                   ),
+                  const SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: () => context.push("/perritos"),
+                    child: const Text("Perritos"),
+                  ),
                 ],
               ),
               const Spacer(),

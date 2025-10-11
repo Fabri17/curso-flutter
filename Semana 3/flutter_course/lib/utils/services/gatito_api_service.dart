@@ -22,4 +22,22 @@ class GatitoApiService {
       throw Exception('Failed to load gatitos: $e');
     }
   }
+
+  //No existe en la API Rest de gatitos
+  /*Future<bool> postGatitos(GatitoModel gatito) async {
+    try {
+      final response = await _dio.post(
+        '/post-gatitos',
+        data: {
+          'id': gatito.id,
+          'url': gatito.imageUrl,
+          'width': gatito.width,
+          'height': gatito.height,
+        },
+      );
+      return response.statusCode == 200;
+    } catch (e) {
+      throw Exception('Failed to load gatitos: $e');
+    }
+  }*/
 }

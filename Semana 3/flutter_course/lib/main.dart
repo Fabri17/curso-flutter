@@ -1,8 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_course/constants/colors.dart';
+import 'package:hive/hive.dart';
 import './config/routes.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  //Inicializar Hive (base de datos local)
+  var path = Directory.systemTemp.path;
+  Hive.init(path);
+
+  //Abrir una caja (tabla) en Hive
+  await Hive.openBox('perritosBox');
+
   runApp(const MyApp());
 }
 
