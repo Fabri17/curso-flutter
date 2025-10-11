@@ -9,5 +9,10 @@ final router = GoRouter(
       path: '/details',
       builder: (context, state) => PilaresDetailsPage(),
     ),
+    GoRoute(path: '/pilares', builder: (context, state) => PilaresPage()),
+    GoRoute(
+      path: '/gatitos',
+      builder: (context, state) => PilaresDetailsPage(),
+    ),
   ],
 );

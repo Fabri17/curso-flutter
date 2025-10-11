@@ -13,28 +13,34 @@ class _PilaresDetailsPageState extends State<PilaresDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Estudiantes"), actions: [
-        IconButton(onPressed: (){
-
-
-          setState(() {
-                      _item.add("Dulce");
-          });
-        }, icon: Icon(Icons.plus_one)),
-      ],),
+      appBar: AppBar(
+        title: Text("Estudiantes"),
+        actions: [
+          IconButton(
+            onPressed: () {
+              setState(() {
+                _item.add("Dulce");
+              });
+            },
+            icon: Icon(Icons.plus_one),
+          ),
+        ],
+      ),
       body: ListView.builder(
-              itemCount: _item.length,
-              itemBuilder: (context, index) {
-                return ListTile(
-                  title: Text(_item[index]),
-                  leading: IconButton(onPressed: (){
-                    _item.removeAt(index);
+        itemCount: _item.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            title: Text(_item[index]),
+            leading: IconButton(
+              onPressed: () {
+                _item.removeAt(index);
 
-                    setState(() {
-                    });
-                  }, icon: Icon(Icons.delete),),
-                );
+                setState(() {});
               },
+              icon: Icon(Icons.delete),
+            ),
+          );
+        },
       ),
     );
   }
